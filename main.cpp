@@ -6,15 +6,18 @@
 
 #include "electricityapiclient.h"
 #include "electricitymodel.h"
+#include "electricitycalculator.h"
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
+
     QQuickStyle::setStyle("Basic");
 
-    // Opprett datamodell og API-klient
+    // Opprett C++-objekter
     ElectricityModel electricityModel;
     ElectricityApiClient apiClient;
+    ElectricityCalculator electricityCalculator;
 
     // Koble API-klienten til datamodellen
     apiClient.setModel(&electricityModel);
@@ -28,6 +31,9 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty(
         "electricityModel", &electricityModel);
 
+    engine.rootContext()->setContextProperty(
+        "electricityCalculator", &electricityCalculator);
+
     QObject::connect(
         &engine,
         &QQmlApplicationEngine::objectCreationFailed,
@@ -38,7 +44,11 @@ int main(int argc, char *argv[])
     engine.loadFromModule("NEPD", "Main");
 
     // Hent strømpriser for Østlandet
-    apiClient.fetchPrices("NO1");
+ apiClient.fetchPrices("NO1");
+
+    QTimer::singleShot(3000, &apiClient, [&apiClient]() {
+        apiClient.fetchPrices("NO1");
+    });
 
     return app.exec();
 }

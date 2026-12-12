@@ -492,6 +492,252 @@ ApplicationWindow {
                 }
             }
 
+            Rectangle {
+                id: calculatorPanel
+
+                Layout.fillWidth: true
+                Layout.preferredHeight: calculatorLayout.implicitHeight + 40
+
+                radius: 12
+                color: "#1e293b"
+
+                property double watts: Number(
+                    powerField.text.replace(",", "."))
+
+                property double hours: Number(
+                    hoursField.text.replace(",", "."))
+
+                property bool validInput:
+                    powerField.text.trim() !== ""
+                    && hoursField.text.trim() !== ""
+                    && powerField.acceptableInput
+                    && hoursField.acceptableInput
+                    && electricityCalculator.validInput(watts, hours)
+
+                property double energy: validInput
+                    ? electricityCalculator.calculateEnergy(watts, hours)
+                    : NaN
+
+                property double cost:
+                    validInput && electricityModel.hasData
+                    ? electricityCalculator.calculateCost(
+                          watts, hours, electricityModel.averagePrice)
+                    : NaN
+
+                ColumnLayout {
+                    id: calculatorLayout
+
+                    anchors.fill: parent
+                    anchors.margins: 20
+                    spacing: 15
+
+                    Label {
+                        text: "Strømkalkulator"
+                        color: "white"
+                        font.pixelSize: 20
+                        font.bold: true
+                    }
+
+                    Label {
+                        text: "Beregn estimert strømkostnad for et apparat."
+                        color: "#94a3b8"
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                    }
+
+                    Label {
+                        text: "Velg apparat:"
+                        color: "white"
+                    }
+
+                    ComboBox {
+                        id: applianceBox
+
+                        Layout.fillWidth: true
+
+                        model: [
+                            "Ovn - 1200 W",
+                            "Vannkoker - 2000 W",
+                            "Kjøleskap - 100 W"
+                        ]
+
+                        onActivated: {
+                            var powers = [1200, 2000, 100]
+                            powerField.text = powers[currentIndex].toString()
+                        }
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 15
+
+                        ColumnLayout {
+                            Layout.fillWidth: true
+
+                            Label {
+                                text: "Effekt (W)"
+                                color: "white"
+                            }
+
+                            TextField {
+                                id: powerField
+
+                                Layout.fillWidth: true
+                                text: "1200"
+                                placeholderText: "Effekt i watt"
+
+                                validator: RegularExpressionValidator {
+                                    regularExpression: /[0-9]+([.,][0-9]+)?/
+                                }
+                            }
+                        }
+
+                        ColumnLayout {
+                            Layout.fillWidth: true
+
+                            Label {
+                                text: "Brukstid (timer)"
+                                color: "white"
+                            }
+
+                            TextField {
+                                id: hoursField
+
+                                Layout.fillWidth: true
+                                text: "1"
+                                placeholderText: "Antall timer"
+
+                                validator: RegularExpressionValidator {
+                                    regularExpression: /[0-9]+([.,][0-9]+)?/
+                                }
+                            }
+                        }
+                    }
+
+                    Label {
+                        text: "Gjennomsnittspris: " +
+                              (electricityModel.hasData
+                               ? electricityModel.averagePrice.toFixed(2)
+                                 + " øre/kWh"
+                               : "Ikke tilgjengelig")
+
+                        color: "#94a3b8"
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 15
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            Layout.preferredHeight: 110
+
+                            radius: 8
+                            color: "#0f172a"
+
+                            Column {
+                                anchors.centerIn: parent
+                                spacing: 8
+
+                                Label {
+                                    anchors.horizontalCenter:
+                                        parent.horizontalCenter
+
+                                    text: "Energiforbruk"
+                                    color: "#cbd5e1"
+                                }
+
+                                Label {
+                                    anchors.horizontalCenter:
+                                        parent.horizontalCenter
+
+                                    text: isFinite(calculatorPanel.energy)
+                                          ? calculatorPanel.energy.toFixed(2)
+                                            + " kWh"
+                                          : "—"
+
+                                    color: "#60a5fa"
+                                    font.pixelSize: 26
+                                    font.bold: true
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            Layout.preferredHeight: 110
+
+                            radius: 8
+                            color: "#0f172a"
+
+                            Column {
+                                anchors.centerIn: parent
+                                spacing: 8
+
+                                Label {
+                                    anchors.horizontalCenter:
+                                        parent.horizontalCenter
+
+                                    text: "Estimert kostnad"
+                                    color: "#cbd5e1"
+                                }
+
+                                Label {
+                                    anchors.horizontalCenter:
+                                        parent.horizontalCenter
+
+                                    text: isFinite(calculatorPanel.cost)
+                                          ? calculatorPanel.cost.toFixed(2)
+                                            + " kr"
+                                          : "—"
+
+                                    color: "#4ade80"
+                                    font.pixelSize: 26
+                                    font.bold: true
+                                }
+                            }
+                        }
+                    }
+
+                    Label {
+                        visible: !calculatorPanel.validInput
+
+                        text: "Oppgi gyldig, ikke-negativ effekt og brukstid."
+
+                        color: "#f87171"
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                    }
+
+                    Label {
+                        visible: !electricityModel.hasData
+
+                        text: "Kostnaden kan ikke beregnes uten strømpriser."
+
+                        color: "#fbbf24"
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                    }
+
+                    Label {
+                        text: "Effektverdiene er illustrative. " +
+                              "Beregningen forutsetter konstant effekt " +
+                              "og bruker gjennomsnittsprisen for valgt " +
+                              "prisområde og dag. Nettleie og andre " +
+                              "kostnader er ikke inkludert."
+
+                        color: "#94a3b8"
+                        font.pixelSize: 12
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                    }
+                }
+            }
+
             Label {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap

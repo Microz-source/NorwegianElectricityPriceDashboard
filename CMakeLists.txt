@@ -23,6 +23,7 @@ qt_add_qml_module(appNEPD
         Main.qml
         SOURCES electricityapiclient.h electricityapiclient.cpp
         SOURCES electricitymodel.h electricitymodel.cpp
+        SOURCES electricitycalculator.h electricitycalculator.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
