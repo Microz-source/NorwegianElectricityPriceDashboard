@@ -44,11 +44,7 @@ int main(int argc, char *argv[])
     engine.loadFromModule("NEPD", "Main");
 
     // Hent strømpriser for Østlandet
- apiClient.fetchPrices("NO1");
-
-    QTimer::singleShot(3000, &apiClient, [&apiClient]() {
-        apiClient.fetchPrices("NO1");
-    });
+    apiClient.fetchPrices("NO1");
 
     return app.exec();
 }
