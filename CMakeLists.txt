@@ -4,7 +4,7 @@ project(NEPD VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Quick Network QuickControls2)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
@@ -21,6 +21,8 @@ qt_add_qml_module(appNEPD
     URI NEPD
     QML_FILES
         Main.qml
+        SOURCES electricityapiclient.h electricityapiclient.cpp
+        SOURCES electricitymodel.h electricitymodel.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -35,7 +37,7 @@ set_target_properties(appNEPD PROPERTIES
 )
 
 target_link_libraries(appNEPD
-    PRIVATE Qt6::Quick
+    PRIVATE Qt6::Quick Qt6::Network Qt6::QuickControls2
 )
 
 install(TARGETS appNEPD
