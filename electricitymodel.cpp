@@ -100,4 +100,3 @@ void ElectricityModel::clear()
 
     emit dataChanged();
 }
-

@@ -41,9 +41,3 @@ double ElectricityCalculator::calculateCost(double watts,
     // Konverter øre/kWh til NOK/kWh
     return energy * (averagePrice / 100.0);
 }
-
-//std::isfinite()	Kontrollerer at verdien er et endelig tall.
-//validInput()	Avviser negative og ugyldige inndataverdier.
-//quiet_NaN()	Returnerer en ugyldig tallverdi fremfor et misvisende nullresultat.
-//watts / 1000.0	Konverterer watt til kilowatt.
-//averagePrice / 100.0	Konverterer øre til kroner.

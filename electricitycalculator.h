@@ -23,8 +23,3 @@ public:
 };
 
 #endif // ELECTRICITYCALCULATOR_H
-
-//validInput()	Kontrollerer at effekt og brukstid er gyldige og ikke negative.
-//calculateEnergy()	Beregner energiforbruk i kWh.
-//calculateCost()	Beregner estimert strømkostnad i NOK.
-//Q_INVOKABLE	Gjør funksjonene tilgjengelige fra QML.

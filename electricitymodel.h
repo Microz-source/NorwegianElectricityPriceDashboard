@@ -47,19 +47,3 @@ private:
 };
 
 #endif // ELECTRICITYMODEL_H
-
-//Q_PROPERTY	Gjør egenskapene tilgjengelige i QML.
-//QVariantList	Lagrer prisregistreringene.
-//minPrice	Laveste strømpris.
-//maxPrice	Høyeste strømpris.
-//averagePrice	Gjennomsnittlig strømpris.
-//minTime	Tidspunkt for laveste pris.
-//maxTime	Tidspunkt for høyeste pris.
-//hasData	Angir om modellen inneholder prisdata.
-//setPrices()	Mottar nye prisdata.
-//clear()	Fjerner gamle prisdata.
-//dataChanged()	Varsler QML om endringer i modellen.
-
-//"#include ""electricitycalculator.h"""	Inkluderer kalkulatorklassen.
-//ElectricityCalculator electricityCalculator;	Oppretter kalkulatorobjektet.
-//setContextProperty()	Gjør kalkulatoren tilgjengelig i QML.

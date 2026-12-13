@@ -48,13 +48,3 @@ int main(int argc, char *argv[])
 
     return app.exec();
 }
-
-
-//ElectricityApiClient apiClient;	Oppretter et objekt av API-klassen.
-//QQmlContext	Gjør det mulig å eksponere C++-objekter til QML.
-//setContextProperty()	Gjør objektet tilgjengelig i QML under navnet apiClient.
-//"fetchPrices(""NO1"")"	Henter strømpriser for Østlandet ved oppstart.
-
-//ElectricityModel electricityModel;	Oppretter datamodellen.
-//apiClient.setModel(&electricityModel);	Kobler API-klienten til datamodellen.
-//setContextProperty()	Gjør datamodellen tilgjengelig i QML.

@@ -102,6 +102,7 @@ void ElectricityApiClient::fetchPrices(const QString &region)
 
     request.setTransferTimeout(15000);
 
+    // Applikasjonen ber en server om data
     QNetworkReply *reply = m_networkManager.get(request);
     m_activeReply = reply;
 
@@ -121,7 +122,7 @@ void ElectricityApiClient::fetchPrices(const QString &region)
                     reply->deleteLater();
                     return;
                 }
-
+     //QJsonDocument::fromJson() – behandler JSON-svaret fra API-et.
                 QJsonDocument document =
                     QJsonDocument::fromJson(reply->readAll());
 
@@ -231,28 +232,3 @@ void ElectricityApiClient::fetchPrices(const QString &region)
                 reply->deleteLater();
             });
 }
-
-
-//get()	Sender HTTP GET-forespørselen.
-//abort()	Avbryter en tidligere aktiv forespørsel.
-//finished	Signal som sendes når forespørselen er avsluttet.
-//readAll()	Leser mottatte data.
-//fromJson()	Konverterer JSON-tekst til et JSON-dokument.
-//deleteLater()	Sørger for opprydding av nettverkssvaret.
-
-//setModel()	Kobler API-klassen til datamodellen.
-//m_model->clear()	Hindrer visning av gamle strømpriser.
-//QDateTime	Behandler og validerer tidspunkt fra API-et.
-//isDouble()	Kontrollerer at strømprisen er numerisk.
-//QVariantMap	Samler tidspunkt og strømpris.
-//QVariantList	Samler alle gyldige prisregistreringer.
-//m_model->setPrices()	Overfører data til modellen og starter beregningene.
-
-//Mellomlagring	Lagrer prisene for begge dagene.
-//selectDay()	Bytter dag uten ny API-forespørsel.
-//selectedDate()	Returnerer valgt dato.
-//lastUpdated()	Returnerer siste vellykkede oppdatering.
-//Datovalidering	Hindrer at priser knyttes til feil dato.
-//Duplikatkontroll	Unngår identiske samtidige forespørsler.
-//Timeout	Hindrer at applikasjonen venter ubegrenset på nettverksdata.
-

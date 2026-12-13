@@ -18,6 +18,7 @@ ApplicationWindow {
     property bool loading: false
     property string errorMessage: ""
 
+    // Mottar signaler fra C++-objektet.
     Connections {
         target: apiClient
 
@@ -202,6 +203,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 spacing: 15
 
+        // Oppretter flere komponenter fra en datamodell.
                 Repeater {
                     model: [
                         {
@@ -224,6 +226,7 @@ ApplicationWindow {
                         }
                     ]
 
+            // Definere utseendet til hvert pris-kort
                     delegate: Rectangle {
                         required property var modelData
 
@@ -303,6 +306,7 @@ ApplicationWindow {
                         font.bold: true
                     }
 
+                // Brukes til å tegne strømprisgrafen.
                     Canvas {
                         id: priceChart
 
@@ -762,11 +766,3 @@ ApplicationWindow {
         }
     }
 }
-
-//Canvas	Tegner grafen i QML.
-//requestPaint()	Tegner grafen på nytt ved endringer.
-//yPosition()	Konverterer strømpris til pikselposisjon.
-//zeroY	Gjør det mulig å tegne negative priser under nullinjen.
-//prices.length	Tilpasser grafen til antall prisregistreringer.
-//labelStep	Hindrer at klokkeslettene overlapper.
-//fillRect()	Tegner hver enkelt stolpe.

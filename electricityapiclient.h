@@ -56,22 +56,3 @@ private:
 };
 
 #endif // ELECTRICITYAPICLIENT_H
-
-
-//Kode	Funksjon
-//QObject	Grunnklasse som støtter signaler og kommunikasjon med QML.
-//Q_OBJECT	Aktiverer Qt sitt metaobjektsystem.
-//Q_INVOKABLE	Gjør funksjonen tilgjengelig fra QML.
-//fetchPrices()	Skal hente strømpriser for valgt region.
-//loadingChanged()	Signal for lastestatus.
-//errorOccurred()	Signal for feilmeldinger.
-//m_networkManager	Håndterer HTTP-forespørsler.
-//m_activeReply	Holder oversikt over den aktive forespørselen.
-
-//m_todayPrices	Mellomlagrer dagens priser.
-//m_tomorrowPrices	Mellomlagrer morgendagens priser.
-//selectDay()	Lar brukeren bytte dag.
-//selectedDate	Viser valgt dato.
-//lastUpdated	Viser siste vellykkede oppdatering.
-//m_activeRegion	Bidrar til å unngå gjentatte forespørsler under lasting.
-//updateSelectedDay()	Oppdaterer datamodellen med valgt dag.
